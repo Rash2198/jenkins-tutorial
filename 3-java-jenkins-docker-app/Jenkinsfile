@@ -1,29 +1,31 @@
+
 pipeline {
     agent any
+
     stages {
+
         stage('Build') {
             steps {
-              dir('target') {
                 sh 'mvn clean package'
-              }
             }
         }
+
         stage('Test') {
             steps {
-              dir('target') {
                 sh 'mvn test'
-              }
             }
         }
+
         stage('Docker Build') {
             steps {
                 sh 'docker build -t java-jenkins-docker:latest .'
             }
         }
+
         stage('Docker Run') {
             steps {
                 sh 'docker run --rm java-jenkins-docker:latest'
             }
-        }        
+        }
     }
 }
