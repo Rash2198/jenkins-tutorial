@@ -3,14 +3,16 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                dir('target') {
+              dir('target') {
                 sh 'mvn clean package'
+              }
             }
         }
         stage('Test') {
             steps {
-                dir('target') {
+              dir('target') {
                 sh 'mvn test'
+              }
             }
         }
         stage('Docker Build') {
